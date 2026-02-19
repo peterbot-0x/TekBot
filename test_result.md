@@ -107,87 +107,108 @@ user_problem_statement: "Application mobile IoT d'irrigation intelligente avec E
 backend:
   - task: "Authentication endpoints (JWT + Google OAuth)"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented JWT register/login, Google OAuth session exchange, /auth/me endpoint, and logout. Uses bcrypt for password hashing, session tokens stored in MongoDB with 7-day expiry."
+      - working: true
+        agent: "testing"
+        comment: "TESTED SUCCESSFULLY: User registration with JWT, login with email/password, current user retrieval, and authentication requirements all working. Session tokens correctly expire after 7 days. Google OAuth session exchange endpoint ready (requires external session_id)."
 
   - task: "Device CRUD endpoints"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented GET/POST/PUT/DELETE /api/devices endpoints. Devices store name, esp32_id, status, location, wifi_ssid. All endpoints require authentication."
+      - working: true
+        agent: "testing"
+        comment: "TESTED SUCCESSFULLY: All CRUD operations working. Create device, get all devices, get single device, update device, and delete device all functioning correctly. Proper authentication checks, 404 handling for non-existent devices, and cascade deletion of related sensor/irrigation data."
 
   - task: "Irrigation control endpoints"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented /api/devices/{id}/start-irrigation and /api/devices/{id}/stop-irrigation. Creates irrigation sessions with start/end times and duration tracking."
+      - working: true
+        agent: "testing"
+        comment: "TESTED SUCCESSFULLY: Start irrigation, irrigation status check, and stop irrigation all working correctly. Sessions track start/end times and calculate duration in minutes. Fixed timezone awareness issue for datetime calculations. Prevents multiple active sessions per device."
 
   - task: "Sensor data endpoints"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented POST /api/devices/{id}/sensors for adding readings, GET /api/devices/{id}/sensors/current for latest reading, GET /api/devices/{id}/sensors/history for historical data. Supports temperature, humidity, and soil_moisture."
+      - working: true
+        agent: "testing"
+        comment: "TESTED SUCCESSFULLY: Add sensor readings, get current sensor data, and get sensor history all working. Supports temperature, humidity, and optional soil_moisture. Device status automatically updated to 'online' when readings added. History endpoint supports time-based filtering."
 
   - task: "Alerts CRUD endpoints"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented GET/POST/PUT/DELETE /api/alerts endpoints. Alerts support temperature and humidity conditions with min/max thresholds. Auto-checking alerts when sensor data is posted."
+      - working: true
+        agent: "testing"
+        comment: "TESTED SUCCESSFULLY: All alert CRUD operations working. Create temperature/humidity alerts with min/max conditions, get all alerts, update alert conditions and enabled status, delete alerts. Alert auto-checking triggers when sensor data is posted and updates last_triggered timestamp."
 
   - task: "Irrigation history endpoint"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented GET /api/devices/{id}/irrigation-history endpoint returning up to 50 most recent sessions sorted by start_time descending."
+      - working: true
+        agent: "testing"
+        comment: "TESTED SUCCESSFULLY: Irrigation history endpoint working correctly. Returns irrigation sessions sorted by start_time descending, showing session status, start/end times, and duration. Limit parameter working (default 50)."
 
   - task: "Notification settings endpoints"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented GET/PUT /api/settings/notifications for managing push/email notification preferences."
+      - working: true
+        agent: "testing"
+        comment: "TESTED SUCCESSFULLY: Notification settings GET and UPDATE working correctly. Fixed model validation issue - user_id now properly handled from session. Settings support push_enabled, email_enabled, and alert_types configuration. Creates default settings if none exist."
 
 frontend:
   - task: "Authentication screens (Login, Register, Google OAuth)"
