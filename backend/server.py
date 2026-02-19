@@ -78,10 +78,15 @@ class Alert(BaseModel):
     created_at: datetime
 
 class NotificationSettings(BaseModel):
-    user_id: str
+    user_id: Optional[str] = None
     push_enabled: bool = True
     email_enabled: bool = False
     alert_types: List[str] = ["all"]
+
+class NotificationUpdateRequest(BaseModel):
+    push_enabled: Optional[bool] = None
+    email_enabled: Optional[bool] = None
+    alert_types: Optional[List[str]] = None
 
 # Request/Response Models
 class RegisterRequest(BaseModel):
