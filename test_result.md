@@ -101,3 +101,184 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+user_problem_statement: "Application mobile IoT d'irrigation intelligente avec ESP32. Fonctionnalités: contrôle des systèmes d'arrosage, authentification (Google OAuth + JWT), surveillance des capteurs (température, humidité), alertes configurables, historique des sessions d'arrosage, configuration WiFi."
+
+backend:
+  - task: "Authentication endpoints (JWT + Google OAuth)"
+    implemented: true
+    working: "NA"
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Implemented JWT register/login, Google OAuth session exchange, /auth/me endpoint, and logout. Uses bcrypt for password hashing, session tokens stored in MongoDB with 7-day expiry."
+
+  - task: "Device CRUD endpoints"
+    implemented: true
+    working: "NA"
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Implemented GET/POST/PUT/DELETE /api/devices endpoints. Devices store name, esp32_id, status, location, wifi_ssid. All endpoints require authentication."
+
+  - task: "Irrigation control endpoints"
+    implemented: true
+    working: "NA"
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Implemented /api/devices/{id}/start-irrigation and /api/devices/{id}/stop-irrigation. Creates irrigation sessions with start/end times and duration tracking."
+
+  - task: "Sensor data endpoints"
+    implemented: true
+    working: "NA"
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Implemented POST /api/devices/{id}/sensors for adding readings, GET /api/devices/{id}/sensors/current for latest reading, GET /api/devices/{id}/sensors/history for historical data. Supports temperature, humidity, and soil_moisture."
+
+  - task: "Alerts CRUD endpoints"
+    implemented: true
+    working: "NA"
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Implemented GET/POST/PUT/DELETE /api/alerts endpoints. Alerts support temperature and humidity conditions with min/max thresholds. Auto-checking alerts when sensor data is posted."
+
+  - task: "Irrigation history endpoint"
+    implemented: true
+    working: "NA"
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Implemented GET /api/devices/{id}/irrigation-history endpoint returning up to 50 most recent sessions sorted by start_time descending."
+
+  - task: "Notification settings endpoints"
+    implemented: true
+    working: "NA"
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Implemented GET/PUT /api/settings/notifications for managing push/email notification preferences."
+
+frontend:
+  - task: "Authentication screens (Login, Register, Google OAuth)"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/app/auth/login.tsx, /app/frontend/app/auth/register.tsx, /app/frontend/app/auth/callback.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Implemented login with JWT, registration, and Google OAuth flow. Auth callback handles session_id exchange. AuthContext manages user state and tokens in AsyncStorage."
+
+  - task: "Home dashboard with device overview"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/app/(tabs)/home.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Implemented home screen with device statistics (total, online, offline), device list with status badges, and current sensor readings (temperature, humidity). Pull-to-refresh implemented."
+
+  - task: "Devices management screen"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/app/(tabs)/devices.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Implemented full device CRUD with modal form for adding devices. Expandable device cards show WiFi info and action buttons for start/stop irrigation. Delete confirmation dialog."
+
+  - task: "Irrigation history screen"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/app/(tabs)/history.tsx"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: false
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Implemented history screen displaying all irrigation sessions across devices. Shows start/end times, duration, and session status. French date/time formatting."
+
+  - task: "Alerts configuration screen"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/app/(tabs)/alerts.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Implemented alerts screen with create/delete/toggle functionality. Support for temperature and humidity alerts with min/max thresholds. Shows last triggered time."
+
+  - task: "Settings screen"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/app/(tabs)/settings.tsx"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: false
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Implemented settings with user profile display, notification preferences (push/email toggles), app version, and logout functionality."
+
+metadata:
+  created_by: "main_agent"
+  version: "1.0"
+  test_sequence: 0
+  run_ui: false
+
+test_plan:
+  current_focus:
+    - "Authentication endpoints (JWT + Google OAuth)"
+    - "Device CRUD endpoints"
+    - "Irrigation control endpoints"
+    - "Sensor data endpoints"
+    - "Alerts CRUD endpoints"
+  stuck_tasks: []
+  test_all: true
+  test_priority: "sequential"
+
+agent_communication:
+  - agent: "main"
+    message: "Initial implementation complete. All backend endpoints implemented with MongoDB models for users, devices, sensor_readings, irrigation_sessions, and alerts. Frontend has complete mobile UI with tab navigation (Home, Devices, History, Alerts, Settings). Authentication supports both JWT and Google OAuth. Ready for backend testing - please test all API endpoints systematically."
