@@ -25,8 +25,8 @@ interface Device {
 }
 
 interface SensorReading {
-  temperature: float;
-  humidity: float;
+  temperature: number;
+  humidity: number;
   timestamp: string;
 }
 
