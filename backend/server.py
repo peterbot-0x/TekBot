@@ -657,18 +657,38 @@ async def get_notification_settings(request: Request):
     return settings
 
 @app.put("/api/settings/notifications")
-async def update_notification_settings(settings: NotificationSettings, request: Request):
+async def update_notification_settings(req: NotificationUpdateRequest, request: Request):
     """Update notification settings"""
     user_id = await get_current_user(request)
-    settings.user_id = user_id
     
-    await db.notification_settings.update_one(
-        {"user_id": user_id},
-        {"$set": settings.model_dump()},
-        upsert=True
-    )
+    # Get current settings or create default
+    current_settings = await db.notification_settings.find_one({"user_id": user_id}, {"_id": 0})
+    if not current_settings:
+        current_settings = {
+            "user_id": user_id,
+            "push_enabled": True,
+            "email_enabled": False,
+            "alert_types": ["all"]
+        }
     
-    return settings
+    # Update with new values
+    update_data = {}
+    if req.push_enabled is not None:
+        update_data["push_enabled"] = req.push_enabled
+    if req.email_enabled is not None:
+        update_data["email_enabled"] = req.email_enabled
+    if req.alert_types is not None:
+        update_data["alert_types"] = req.alert_types
+    
+    if update_data:
+        await db.notification_settings.update_one(
+            {"user_id": user_id},
+            {"$set": update_data},
+            upsert=True
+        )
+        current_settings.update(update_data)
+    
+    return current_settings
 
 # ==================== HELPER FUNCTIONS ====================
 
