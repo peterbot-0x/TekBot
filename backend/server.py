@@ -432,7 +432,15 @@ async def stop_irrigation(device_id: str, request: Request):
     
     # Update session
     end_time = datetime.now(timezone.utc)
-    duration = int((end_time - active_session["start_time"]).total_seconds() / 60)
+    
+    # Handle timezone awareness for start_time
+    start_time = active_session["start_time"]
+    if isinstance(start_time, str):
+        start_time = datetime.fromisoformat(start_time)
+    if start_time.tzinfo is None:
+        start_time = start_time.replace(tzinfo=timezone.utc)
+    
+    duration = int((end_time - start_time).total_seconds() / 60)
     
     await db.irrigation_sessions.update_one(
         {"session_id": active_session["session_id"]},
